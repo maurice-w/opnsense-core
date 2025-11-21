@@ -233,7 +233,7 @@ core)
 		abi_minor=${product_abi#*.}
 
 		IS_BUSINESS=$(echo ${product_id} | grep -c -- '-business')
-		WANT_BUSINESS=$(${PLUGINCTL} -g system.firmware.subscription | grep -c '.')
+		WANT_BUSINESS=$(${PLUGINCTL} -g system.firmware.type | grep -c -- 'business')
 
 		if [ "${IS_BUSINESS}${WANT_BUSINESS}" = "01" ]; then
 			case ${abi_minor} in
